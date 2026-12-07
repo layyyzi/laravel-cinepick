@@ -74,6 +74,9 @@ check(array_column($tables, 'name') === ['recommendations'], 'Exactly one applic
 $page = visit('GET');
 check($page->getStatusCode() === 200 && str_contains($page->getContent(), 'CinePick'), 'The page opens');
 check(str_contains($page->getContent(), 'Перший вечір ще попереду'), 'Empty history is explained');
+$head = visit('HEAD');
+check($head->getStatusCode() === 200 && $head->getContent() === '', 'HEAD opens the page without a response body');
+check(DB::table('recommendations')->count() === 0, 'GET and HEAD never create records');
 $valid = ['mood' => 'think', 'genre' => 'sci-fi', 'max_minutes' => 150];
 $response = visit('POST', $valid);
 check($response->getStatusCode() === 419 && DB::table('recommendations')->count() === 0, 'POST without CSRF is rejected without a database write');
@@ -93,6 +96,7 @@ $invalidCases = [
     'Missing mood' => ['mood' => ''],
     'Unknown mood' => ['mood' => 'unknown'],
     'Array instead of mood' => ['mood' => ['think']],
+    'Missing genre' => ['genre' => ''],
     'Unknown genre' => ['genre' => 'unknown'],
     'Array instead of genre' => ['genre' => ['drama']],
     'Missing time' => ['max_minutes' => ''],
@@ -129,5 +133,96 @@ $page = visit('GET');
 check(substr_count($page->getContent(), 'data-history-id=') === 10, 'Exactly ten history items are rendered');
 check(visit('DELETE')->getStatusCode() === 405, 'Unsupported HTTP methods are rejected');
 check(visit('GET', [], '/unknown')->getStatusCode() === 404, 'Unknown paths return 404');
+
+// Конкретні приклади перевіряють різні поєднання жанру, настрою та часу.
+$examples = [
+    [['mood' => 'relax', 'genre' => 'drama', 'max_minutes' => 105], 'Soul'],
+    [['mood' => 'adventure', 'genre' => 'drama', 'max_minutes' => 120], 'Coco'],
+    [['mood' => 'inspire', 'genre' => 'sci-fi', 'max_minutes' => 120], 'Free Guy'],
+    [['mood' => 'think', 'genre' => 'sci-fi', 'max_minutes' => 135], null],
+];
+foreach ($examples as [$input, $expectedTitle]) {
+    $recommendation = $service->recommend($input);
+    check(($recommendation['movie']['original_title'] ?? null) === $expectedTitle, 'Catalog example: '.($expectedTitle ?? 'no match'));
+}
+
+// Наступна частина використовує справжній файл SQLite і окремі PHP-процеси.
+// Робочий database/database.sqlite залишається недоторканим.
+$processTemp = sys_get_temp_dir().'/cinepick-tests-'.bin2hex(random_bytes(8));
+mkdir($processTemp.'/sessions', 0777, true);
+$processDatabase = $processTemp.'/database.sqlite';
+touch($processDatabase);
+config(['database.connections.sqlite.database' => $processDatabase]);
+DB::purge('sqlite');
+Artisan::call('migrate', ['--force' => true]);
+$processKey = 'base64:'.base64_encode(random_bytes(32));
+$processCookies = [];
+
+function isolatedVisit(string $method, array $data = []): array
+{
+    global $processDatabase, $processTemp, $processKey, $processCookies;
+    $process = proc_open([PHP_BINARY, __DIR__.'/isolated-request.php'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    if (! is_resource($process)) {
+        throw new RuntimeException('Cannot start the isolated PHP request.');
+    }
+    fwrite($pipes[0], json_encode([
+        'method' => $method, 'data' => $data, 'cookies' => $processCookies,
+        'database' => $processDatabase, 'sessions' => $processTemp.'/sessions', 'key' => $processKey,
+    ], JSON_THROW_ON_ERROR));
+    fclose($pipes[0]);
+    $output = stream_get_contents($pipes[1]);
+    $error = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    if (proc_close($process) !== 0) {
+        throw new RuntimeException('Isolated PHP request failed: '.$error);
+    }
+    $response = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
+    $processCookies = array_replace($processCookies, $response['cookies']);
+    $response['body'] = base64_decode($response['body'], true);
+
+    return $response;
+}
+
+$freshPage = isolatedVisit('GET');
+preg_match('/name="_token" value="([^"]+)"/', $freshPage['body'], $processToken);
+check($freshPage['status'] === 200 && isset($processToken[1]), 'A separate process opens an empty database and starts a file session');
+$processInput = ['mood' => 'think', 'genre' => 'sci-fi', 'max_minutes' => 150, '_token' => $processToken[1]];
+$post = isolatedVisit('POST', $processInput);
+check($post['status'] === 302 && $post['count'] === 1, 'A separate process accepts CSRF from the file session and saves to SQLite');
+$freshPage = isolatedVisit('GET');
+check(str_contains($freshPage['body'], 'Знайшли дещо для тебе') && str_contains($freshPage['body'], 'Марсіянин'), 'A new PHP process restores the saved result from the flash session');
+$refresh = isolatedVisit('GET');
+check($refresh['count'] === 1 && ! str_contains($refresh['body'], 'Знайшли дещо для тебе'), 'The result is flashed once and refresh does not duplicate the record');
+$post = isolatedVisit('POST', array_replace($processInput, ['max_minutes' => 121]));
+check($post['status'] === 302 && $post['count'] === 1, 'Invalid input is rejected between processes without changing SQLite');
+$errorPage = isolatedVisit('GET');
+check(str_contains($errorPage['body'], 'Перевір поля нижче') && str_contains($errorPage['body'], 'value="121"'), 'File sessions preserve validation errors and old input between processes');
+$post = isolatedVisit('POST', array_replace($processInput, ['_token' => 'wrong-token']));
+check($post['status'] === 419 && $post['count'] === 1, 'A wrong CSRF token is rejected with persistent sessions');
+for ($i = 0; $i < 11; $i++) {
+    $post = isolatedVisit('POST', $processInput);
+    check($post['status'] === 302 && $post['count'] === $i + 2, 'Persistent SQLite search '.($i + 2));
+}
+$finalPage = isolatedVisit('GET');
+preg_match_all('/data-history-id="(\d+)"/', $finalPage['body'], $visibleIds);
+check(array_map('intval', $visibleIds[1]) === range(12, 3), 'A fresh process renders exactly the latest ten persisted IDs: 12 to 3');
+check(DB::table('recommendations')->count() === 12, 'Older results remain in SQLite even though the page shows only ten');
+Artisan::call('migrate:rollback', ['--force' => true]);
+check(! $app['db']->connection()->getSchemaBuilder()->hasTable('recommendations'), 'The migration can be rolled back on the isolated database');
+Artisan::call('migrate', ['--force' => true]);
+check($app['db']->connection()->getSchemaBuilder()->hasTable('recommendations'), 'The migration can be applied again after rollback');
+DB::disconnect('sqlite');
+// Видаляємо лише власні тимчасові файли, не використовуємо рекурсивне видалення.
+foreach (glob($processTemp.'/sessions/*') as $sessionFile) {
+    unlink($sessionFile);
+}
+foreach ([$processDatabase, $processDatabase.'-wal', $processDatabase.'-shm'] as $databaseFile) {
+    if (is_file($databaseFile)) {
+        unlink($databaseFile);
+    }
+}
+rmdir($processTemp.'/sessions');
+rmdir($processTemp);
 
 echo "\nPassed: $checks checks. Working database unchanged.\n";

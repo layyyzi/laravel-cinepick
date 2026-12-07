@@ -18,7 +18,7 @@ class RecommendationRequest extends FormRequest
 
     public function rules(): array
     {
-        if ($this->isMethod('get')) {
+        if (! $this->isMethod('post')) {
             return [];
         }
 
