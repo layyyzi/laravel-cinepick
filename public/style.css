@@ -26,7 +26,7 @@ body {
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font:15px/1.6 "Segoe UI",Arial,sans-serif;
+    font:16px/1.6 Arial,"Helvetica Neue",sans-serif;
 }
 
 a {
@@ -36,6 +36,13 @@ a {
 
 button,input,select {
     font:inherit;
+}
+
+.icon {
+    display:block;
+    width:22px;
+    height:22px;
+    flex-shrink:0;
 }
 
 button,a,input,select,summary {
@@ -74,7 +81,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 }
 
 .brand .brand-icon {
-    font-size:13px;
     letter-spacing:0;
     width:32px;
     height:32px;
@@ -83,28 +89,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
     place-items:center;
     border-radius:50%;
     margin-right:10px;
-    padding-left:2px;
+    padding-left:0;
 }
 
-.brand i {
-    color:var(--accent);
-    font-style:normal;
-    margin-left:5px;
-    font-size:24px;
+.brand-icon .icon {
+    width:18px;
+    height:18px;
 }
 
 .header-caption {
     color:var(--muted);
-    font-size:13px;
+    font-size:14px;
     letter-spacing:.4px;
 }
 
 .nav-link {
-    font-size:13px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
 }
 
-.nav-link span {
-    margin-left:12px;
+.nav-link .icon {
+    width:18px;
+    height:18px;
     color:var(--accent);
 }
 
@@ -121,9 +129,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 }
 
 .eyebrow {
-    font-size:10px;
+    font-size:12px;
     font-weight:700;
-    letter-spacing:1.8px;
+    letter-spacing:1.3px;
     text-transform:uppercase;
     margin:0 0 17px;
     color:var(--muted);
@@ -145,18 +153,18 @@ h1 {
     line-height:1.08;
     letter-spacing:-2.5px;
     margin:0 0 20px;
-    font-weight:650;
+    font-weight:750;
 }
 
 h1 em {
     color:var(--accent);
-    font-family:Georgia,serif;
-    font-weight:400;
+    font-style:normal;
+    font-weight:inherit;
 }
 
 .hero-text {
     color:var(--muted);
-    font-size:14px;
+    font-size:16px;
     line-height:1.8;
     margin:0;
 }
@@ -211,9 +219,16 @@ h1 em {
     margin-top:3px;
 }
 
-.ticket-star {
-    font-size:64px;
-    line-height:1.2;
+.ticket-icon {
+    display:flex;
+    justify-content:center;
+    margin:12px 0;
+}
+
+.ticket-icon .icon {
+    width:56px;
+    height:56px;
+    stroke-width:1.2;
 }
 
 .ticket-dash {
@@ -247,15 +262,10 @@ h1 em {
 }
 
 h2 {
-    font-size:24px;
+    font-size:30px;
     letter-spacing:-.7px;
     line-height:1.3;
     margin:0;
-}
-
-.small-star {
-    font-size:35px;
-    color:var(--accent);
 }
 
 fieldset {
@@ -267,7 +277,7 @@ fieldset {
 
 legend,.field>label {
     display:block;
-    font-size:12px;
+    font-size:15px;
     font-weight:600;
     margin-bottom:12px;
 }
@@ -285,14 +295,16 @@ legend {
 .mood-option {
     display:flex;
     align-items:center;
-    gap:9px;
-    padding:15px 12px;
+    gap:11px;
+    padding:16px 14px;
     border:1px solid #454749;
     border-radius:7px;
-    font-size:11px;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.4;
     cursor:pointer;
     position:relative;
-    min-height:64px;
+    min-height:76px;
     transition:background .15s,border-color .15s;
 }
 
@@ -318,12 +330,15 @@ legend {
 }
 
 .mood-symbol {
-    font-size:22px;
-    line-height:1;
-    color:var(--accent);
+    display:grid;
+    place-items:center;
+    color:#c2c6c1;
     width:24px;
-    text-align:center;
     flex-shrink:0;
+}
+
+.mood-option:has(input:checked) .mood-symbol {
+    color:var(--accent);
 }
 
 .radio-mark {
@@ -364,13 +379,13 @@ legend {
     border:1px solid #484a4b;
     border-radius:6px;
     min-height:48px;
-    font-size:13px;
+    font-size:15px;
 }
 
 .field small {
     display:block;
     color:var(--muted);
-    font-size:10px;
+    font-size:13px;
     margin-top:6px;
 }
 
@@ -380,7 +395,7 @@ legend {
 
 .field-error {
     color:#ffb8ad;
-    font-size:11px;
+    font-size:13px;
     line-height:1.5;
     margin:8px 0 0;
 }
@@ -389,7 +404,7 @@ legend {
     padding:12px;
     border:1px solid #995d55;
     background:#412e2b;
-    font-size:12px;
+    font-size:14px;
     border-radius:6px;
     margin-bottom:20px;
 }
@@ -405,21 +420,21 @@ legend {
     background:var(--accent);
     color:var(--ink);
     font-weight:700;
+    font-size:16px;
     border-radius:6px;
     cursor:pointer;
     min-height:52px;
 }
 
-.submit-button span:first-child {
-    font-size:20px;
-    line-height:1;
+.submit-button .button-icon,.submit-button .button-arrow {
+    display:flex;
 }
 
-.submit-button span:last-child {
+.submit-button .button-arrow {
     margin-left:auto;
 }
 
-.submit-button span:first-child {
+.submit-button .button-icon {
     margin-right:auto;
 }
 
@@ -428,7 +443,7 @@ legend {
 }
 
 .form-note {
-    font-size:10px;
+    font-size:13px;
     color:var(--muted);
     text-align:center;
     margin:12px 0 0;
@@ -476,31 +491,30 @@ legend {
 }
 
 .empty-result h2 {
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:36px;
-    font-weight:400;
+    font-size:34px;
+    font-weight:700;
     letter-spacing:-1px;
     line-height:1.1;
     margin:0 0 18px;
 }
 
 .empty-result>.eyebrow {
-    font-size:8px;
-    letter-spacing:1.6px;
+    font-size:11px;
+    letter-spacing:1px;
     color:#71756e;
     margin:27px 0 12px;
 }
 
 .empty-result>p:not(.eyebrow) {
-    font-size:12px;
+    font-size:15px;
     color:#656b65;
-    max-width:265px;
+    max-width:320px;
     margin:0;
     line-height:1.8;
 }
 
 .empty-caption {
-    font-size:9px;
+    font-size:11px;
     letter-spacing:1.1px;
     color:#646b62;
     text-transform:uppercase;
@@ -573,9 +587,13 @@ legend {
 }
 
 .empty-icon {
-    font-size:88px;
-    line-height:1;
     color:#81906e;
+}
+
+.empty-icon .icon {
+    width:72px;
+    height:72px;
+    stroke-width:1.2;
 }
 
 .no-match h2 {
@@ -637,21 +655,11 @@ legend {
     transform:rotate(-35deg);
 }
 
-.art-spark {
-    position:absolute;
-    right:38px;
-    bottom:14px;
-    font-size:85px;
-    line-height:1;
-    color:var(--art);
-    opacity:.8;
-}
-
 .art-label {
     position:absolute;
     left:20px;
     top:16px;
-    font:8px Consolas,monospace;
+    font:10px Consolas,monospace;
     letter-spacing:2px;
     color:#263537;
 }
@@ -684,7 +692,7 @@ legend {
 }
 
 .match-label {
-    font-size:9px;
+    font-size:11px;
     font-weight:700;
     text-transform:uppercase;
     letter-spacing:1px;
@@ -693,11 +701,11 @@ legend {
 }
 
 .result-body h2 {
-    font-size:28px;
+    font-size:30px;
 }
 
 .movie-meta {
-    font-size:11px;
+    font-size:13px;
     color:#646961;
     margin:7px 0 12px;
 }
@@ -716,19 +724,19 @@ legend {
     border:1px solid #d3d6ca;
     color:#50594b;
     padding:3px 8px;
-    font-size:9px;
+    font-size:12px;
     border-radius:4px;
 }
 
 .movie-description {
-    font-size:12px;
+    font-size:15px;
     color:#4f564f;
     line-height:1.8;
     margin:14px 0;
 }
 
 .match-reason {
-    font-size:10px;
+    font-size:13px;
     color:#56614e;
     border-left:2px solid #9eaf8b;
     padding-left:9px;
@@ -736,9 +744,11 @@ legend {
 }
 
 .source-link {
-    font-size:10px;
+    font-size:13px;
     font-weight:650;
     display:flex;
+    align-items:center;
+    gap:12px;
     justify-content:space-between;
     margin-top:16px;
 }
@@ -766,17 +776,17 @@ legend {
     display:flex;
     align-items:center;
     gap:14px;
-    font-size:26px;
+    font-size:30px;
 }
 
 .history-heading>p {
-    font-size:10px;
+    font-size:13px;
     color:var(--muted);
     margin:0 0 3px;
 }
 
 .history-count {
-    font-size:10px;
+    font-size:12px;
     border:1px solid var(--line);
     color:var(--muted);
     border-radius:4px;
@@ -795,17 +805,21 @@ legend {
 }
 
 .history-empty>span {
-    font-size:37px;
     color:#8e9d7e;
 }
 
+.history-empty .icon {
+    width:32px;
+    height:32px;
+}
+
 .history-empty strong {
-    font-size:13px;
+    font-size:16px;
     font-weight:600;
 }
 
 .history-empty p {
-    font-size:11px;
+    font-size:14px;
     color:var(--muted);
     margin:4px 0 0;
 }
@@ -843,24 +857,24 @@ legend {
 
 .history-film strong {
     display:block;
-    font-size:14px;
+    font-size:16px;
     font-weight:600;
 }
 
 .history-film small {
-    font-size:10px;
+    font-size:12px;
     color:var(--muted);
     display:block;
     margin-top:2px;
 }
 
 .history-mood {
-    font-size:11px;
+    font-size:13px;
     color:#c4c9bb;
 }
 
 .history-date {
-    font:10px Consolas,monospace;
+    font:12px Consolas,monospace;
     color:var(--muted);
 }
 
@@ -883,7 +897,7 @@ legend {
 }
 
 .history-details p {
-    font-size:12px;
+    font-size:14px;
     line-height:1.8;
     color:var(--muted);
     max-width:680px;
@@ -902,13 +916,20 @@ footer {
     font-size:19px;
 }
 
-.footer-brand i {
-    font-size:18px;
-}
-
 footer p,footer>a:last-child {
     color:var(--muted);
-    font-size:10px;
+    font-size:12px;
+}
+
+footer>a:last-child {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+}
+
+footer>a:last-child .icon {
+    width:16px;
+    height:16px;
 }
 
 footer>a:last-child:hover {
@@ -930,13 +951,12 @@ footer>a:last-child:hover {
         padding:24px;
     }
     .mood-option {
-        font-size:10px;
-        padding:12px 9px;
-        gap:6px;
+        font-size:14px;
+        padding:14px 10px;
+        gap:9px;
     }
     .mood-symbol {
-        font-size:19px;
-        width:20px;
+        width:22px;
     }
     .form-row {
         gap:10px;
@@ -967,7 +987,7 @@ footer>a:last-child:hover {
         display:none;
     }
     .nav-link {
-        font-size:11px;
+        font-size:13px;
     }
     .brand {
         font-size:24px;
@@ -981,7 +1001,7 @@ footer>a:last-child:hover {
         letter-spacing:-1.7px;
     }
     .hero-text {
-        font-size:12px;
+        font-size:15px;
         max-width:390px;
     }
     .desktop-break {
@@ -1002,8 +1022,12 @@ footer>a:last-child:hover {
     .hero-ticket small {
         font-size:7px;
     }
-    .ticket-star {
-        font-size:47px;
+    .ticket-icon {
+        margin:8px 0;
+    }
+    .ticket-icon .icon {
+        width:38px;
+        height:38px;
     }
     .ticket-dash {
         margin:12px 0 7px;
@@ -1015,7 +1039,7 @@ footer>a:last-child:hover {
         grid-template-columns:1fr;
     }
     .mood-option {
-        font-size:12px;
+        font-size:14px;
         padding:16px;
         gap:10px;
     }
@@ -1026,7 +1050,7 @@ footer>a:last-child:hover {
         gap:16px;
     }
     .form-note {
-        font-size:11px;
+        font-size:12px;
     }
     .result-heading {
         padding-top:22px;
@@ -1042,22 +1066,22 @@ footer>a:last-child:hover {
         padding:22px;
     }
     .movie-description {
-        font-size:14px;
+        font-size:15px;
     }
     .movie-meta,.match-reason {
-        font-size:12px;
+        font-size:13px;
     }
     .source-link {
-        font-size:12px;
+        font-size:13px;
     }
     .tags>span {
-        font-size:10px;
+        font-size:12px;
     }
     .history {
         padding-top:38px;
     }
     .history-heading h2 {
-        font-size:23px;
+        font-size:28px;
     }
     .history-heading>p {
         display:none;
@@ -1071,10 +1095,10 @@ footer>a:last-child:hover {
         display:none;
     }
     .history-date {
-        font-size:9px;
+        font-size:11px;
     }
     .history-film strong {
-        font-size:13px;
+        font-size:15px;
     }
     .history-details {
         padding-left:35px;
@@ -1095,33 +1119,37 @@ footer>a:last-child:hover {
         padding-bottom:28px;
     }
     .mood-option {
-        padding:13px 9px;
-        gap:7px;
-        font-size:10px;
+        min-height:60px;
+        padding:14px;
+        gap:12px;
+        font-size:15px;
+    }
+    .mood-grid {
+        grid-template-columns:1fr;
     }
     .form-card {
         padding:20px;
     }
     .section-heading h2 {
-        font-size:23px;
+        font-size:28px;
     }
     .eyebrow {
-        font-size:9px;
+        font-size:11px;
     }
     .form-row {
-        grid-template-columns:1fr 1fr;
+        grid-template-columns:1fr;
         gap:10px;
     }
     .field input,.field select {
-        font-size:12px;
-        padding:11px 8px;
+        font-size:16px;
+        padding:12px;
     }
     .history-empty {
         padding:20px;
         gap:14px;
     }
     .history-empty p {
-        font-size:11px;
+        font-size:13px;
     }
     .history-date {
         width:64px;
