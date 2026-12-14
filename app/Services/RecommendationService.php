@@ -25,14 +25,18 @@ class RecommendationService
 
     public function recommend(array $data): array
     {
-        $matches = array_values(array_filter(config('movies'), function (array $movie) use ($data): bool {
-            return in_array($data['mood'], $movie['moods'], true)
-                && ($data['genre'] === 'any' || in_array($data['genre'], $movie['genres'], true))
-                && $movie['minutes'] <= (int) $data['max_minutes'];
-        }));
+        $matches = [];
+        foreach (config('movies') as $movie) {
+            $rightMood = in_array($data['mood'], $movie['moods'], true);
+            $rightGenre = $data['genre'] === 'any' || in_array($data['genre'], $movie['genres'], true);
+            $enoughTime = $movie['minutes'] <= $data['max_minutes'];
 
-        // Випадковий вибір тільки серед фільмів, які відповідають усім умовам.
-        $movie = $matches === [] ? null : $matches[random_int(0, count($matches) - 1)];
+            if ($rightMood && $rightGenre && $enoughTime) {
+                $matches[] = $movie;
+            }
+        }
+
+        $movie = empty($matches) ? null : $matches[array_rand($matches)];
         $result = [
             'mood' => $data['mood'],
             'genre' => $data['genre'],
@@ -44,7 +48,6 @@ class RecommendationService
             'mood' => $result['mood'],
             'genre' => $result['genre'],
             'max_minutes' => $result['max_minutes'],
-            // Зберігаємо копію результату: зміна каталогу не змінить історію.
             'movie' => $movie === null ? null : json_encode($movie, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
             'created_at' => now(),
             'updated_at' => now(),
@@ -55,11 +58,12 @@ class RecommendationService
 
     public function latestTen(): Collection
     {
-        return DB::table('recommendations')->orderByDesc('id')->limit(10)->get()
-            ->map(function (object $record): object {
-                $record->movie = $record->movie === null ? null : json_decode($record->movie, true, 512, JSON_THROW_ON_ERROR);
+        $history = DB::table('recommendations')->orderByDesc('id')->limit(10)->get();
 
-                return $record;
-            });
+        foreach ($history as $record) {
+            $record->movie = $record->movie === null ? null : json_decode($record->movie, true, 512, JSON_THROW_ON_ERROR);
+        }
+
+        return $history;
     }
 }

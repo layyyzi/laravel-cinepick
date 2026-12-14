@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Обери настрій, жанр і час — CinePick знайде ідею для твого кіновечора.">
+    <title>CinePick — демоверсія</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./demo.css"></head>
+<body>
+<div class="page">
+    <header class="header">
+        <a class="brand" href="./" aria-label="CinePick — головна">
+            <span class="brand-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m9 5 10 7-10 7V5Z"/>
+            </svg>
+</span> Cine<span>Pick</span>
+        </a>
+        <span class="header-caption">Підбір фільмів</span>
+        <a class="nav-link" href="#history">Історія підборів <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+</a>
+    </header><aside class="demo-notice"><strong>Демоверсія</strong><span>Історія зберігається тільки в цьому браузері.</span><a href="https://github.com/layyyzi/laravel-cinepick#readme" target="_blank" rel="noopener noreferrer">Laravel-проєкт та інструкція</a><span id="storage-message" hidden></span></aside><noscript><p class="demo-notice">Для підбору фільмів у демоверсії потрібно увімкнути JavaScript.</p></noscript>
+
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <div>
+                <h1 id="page-title">Фільм на вечір</h1>
+                <p class="hero-text">Обери настрій, жанр і час для перегляду.</p>
+            </div>
+        </section>
+
+        <div class="workspace">
+            <section class="form-card" aria-labelledby="form-title">
+                <h2 class="section-heading" id="form-title">Підбір фільму</h2>
+
+                <form method="GET" action="./">
+                                        <fieldset class="mood-fieldset" >
+                        <legend>Який у тебе настрій?</legend>
+                        <div class="mood-grid">
+                                                            <label class="mood-option">
+                                    <input type="radio" name="mood" value="relax" checked required>
+                                    <span class="mood-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM16 9h2a3 3 0 0 1 0 6h-2M7 3v2M11 3v2M3 20h15"/>
+            </svg>
+</span>
+                                    <span>Хочу розслабитися</span><span class="radio-mark" aria-hidden="true"></span>
+                                </label>
+                                                            <label class="mood-option">
+                                    <input type="radio" name="mood" value="adventure"  required>
+                                    <span class="mood-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m2 20 8-15 5 9 3-5 4 11H2ZM7 11l3 3 3-3"/>
+            </svg>
+</span>
+                                    <span>Хочу пригод</span><span class="radio-mark" aria-hidden="true"></span>
+                                </label>
+                                                            <label class="mood-option">
+                                    <input type="radio" name="mood" value="think"  required>
+                                    <span class="mood-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-5a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v9Z"/>
+            <path d="M7 8h9M7 12h6"/>
+            </svg>
+</span>
+                                    <span>Хочу замислитися</span><span class="radio-mark" aria-hidden="true"></span>
+                                </label>
+                                                            <label class="mood-option">
+                                    <input type="radio" name="mood" value="inspire"  required>
+                                    <span class="mood-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M9 18h6M9 21h6M8 14a7 7 0 1 1 8 0c-1 .8-1 1.8-1 4H9c0-2.2 0-3.2-1-4Z"/>
+            </svg>
+</span>
+                                    <span>Шукаю натхнення</span><span class="radio-mark" aria-hidden="true"></span>
+                                </label>
+                                                    </div>
+                                            </fieldset>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="genre">Улюблений жанр</label>
+                            <select id="genre" name="genre" required >
+                                                                    <option value="any" selected>Будь-який жанр</option>
+                                                                    <option value="animation" >Анімація</option>
+                                                                    <option value="comedy" >Комедія</option>
+                                                                    <option value="adventure" >Пригоди</option>
+                                                                    <option value="sci-fi" >Фантастика</option>
+                                                                    <option value="drama" >Драма</option>
+                                                            </select>
+                                                    </div>
+                        <div class="field">
+                            <label for="max_minutes">Маєш часу, хв</label>
+                                                        <input id="max_minutes" type="number" name="max_minutes" min="60" max="240" step="15" value="120" required aria-describedby="time-hint" >
+                            <small id="time-hint">Від 60 до 240, крок 15 хв</small>
+                                                    </div>
+                    </div>
+
+                    <button class="submit-button" type="submit" disabled><span class="button-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m16 16 5 5"/>
+            </svg>
+</span> Знайти мій фільм <span class="button-arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M4 12h16m-6-6 6 6-6 6"/>
+            </svg>
+</span></button>
+                </form>
+            </section>
+
+            <section class="result-card" id="result" aria-labelledby="result-title" aria-live="polite">
+                                    <div class="empty-result"><h2 id="result-title">Що подивитися?</h2><p>Заповни форму, щоб отримати фільм із коротким описом.</p><span class="empty-caption">У каталозі 8 фільмів</span></div>
+                            </section>
+        </div>
+
+        <section class="history" id="history" aria-labelledby="history-title">
+            <div class="history-heading"><h2 id="history-title">Останні підбори<span class="history-count">0/10</span></h2><p>Найсвіжіші — зверху</p></div>
+                            <div class="history-empty"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M7 12h10"/>
+            </svg>
+</span><div><strong>Перший вечір ще попереду</strong><p>Тут з’являться твої останні 10 підборів. Почни з форми вище.</p></div></div>
+                    </section>
+    </main>
+    <footer><a class="brand footer-brand" href="./">Cine<span>Pick</span></a><a href="https://github.com/layyyzi/laravel-cinepick" target="_blank" rel="noopener noreferrer">Код на GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+</a></footer>
+</div>
+<script id="cinepick-data" type="application/json">{"movies":[{"title":"Думками навиворіт","original_title":"Inside Out","year":2015,"minutes":95,"genres":["animation","adventure","comedy"],"moods":["relax","think","inspire"],"description":"Емоції дівчинки намагаються знайти спільну мову після переїзду. Історія про дорослішання та прийняття власних почуттів.","source":"https://movies.disney.com/inside-out"},{"title":"Рататуй","original_title":"Ratatouille","year":2007,"minutes":111,"genres":["animation","comedy"],"moods":["relax","inspire"],"description":"Незвичайний кулінар мріє працювати на паризькій кухні. Тепла історія про талант, сміливість та любов до своєї справи.","source":"https://movies.disney.com/ratatouille"},{"title":"Коко","original_title":"Coco","year":2017,"minutes":106,"genres":["animation","adventure","drama"],"moods":["adventure","think","inspire"],"description":"Юний музикант вирушає у незвичайну подорож, щоб розібратися з родинною таємницею та знайти власний голос.","source":"https://movies.disney.com/coco"},{"title":"Душа","original_title":"Soul","year":2020,"minutes":100,"genres":["animation","comedy","drama"],"moods":["relax","think","inspire"],"description":"Джазовий музикант отримує нагоду інакше поглянути на свої мрії. Фільм про сенс життя та цінність звичайних моментів.","source":"https://movies.disney.com/soul"},{"title":"Суперсімейка","original_title":"The Incredibles","year":2004,"minutes":115,"genres":["animation","adventure","comedy"],"moods":["adventure","relax"],"description":"Родина супергероїв повертається до пригод і вчиться діяти разом. Динамічна історія про довіру та командну роботу.","source":"https://movies.disney.com/the-incredibles"},{"title":"Марсіянин","original_title":"The Martian","year":2015,"minutes":141,"genres":["sci-fi","adventure","drama"],"moods":["adventure","think","inspire"],"description":"Астронавт залишається сам на Марсі та шукає спосіб вижити. Його головні інструменти — знання, винахідливість і почуття гумору.","source":"https://www.20thcenturystudios.com/movies/the-martian"},{"title":"Персонаж","original_title":"Free Guy","year":2021,"minutes":115,"genres":["sci-fi","comedy","adventure"],"moods":["relax","adventure","inspire"],"description":"Звичайний банківський працівник дізнається, що живе у відеогрі, і вирішує сам написати свою історію.","source":"https://www.20thcenturystudios.com/movies/free-guy"},{"title":"Зоотрополіс","original_title":"Zootopia","year":2016,"minutes":108,"genres":["animation","comedy","adventure"],"moods":["relax","adventure","think"],"description":"Наполеглива поліцейська та її несподіваний напарник розслідують загадкову справу у великому місті тварин.","source":"https://movies.disney.com/zootopia"}],"moods":{"relax":"Хочу розслабитися","adventure":"Хочу пригод","think":"Хочу замислитися","inspire":"Шукаю натхнення"},"genres":{"any":"Будь-який жанр","animation":"Анімація","comedy":"Комедія","adventure":"Пригоди","sci-fi":"Фантастика","drama":"Драма"}}</script><script type="module" src="./demo.js"></script></body>
+</html>

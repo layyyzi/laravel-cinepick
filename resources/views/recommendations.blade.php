@@ -6,7 +6,7 @@
     <meta name="description" content="Обери настрій, жанр і час — CinePick знайде ідею для твого кіновечора.">
     <title>CinePick — кіно під твій настрій</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="stylesheet" href="{{ asset('style.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('style.css') }}?v=3">
 </head>
 <body>
 <div class="page">
@@ -14,25 +14,21 @@
         <a class="brand" href="{{ route('recommendations') }}" aria-label="CinePick — головна">
             <span class="brand-icon">@include('partials.icon', ['name' => 'play'])</span> Cine<span>Pick</span>
         </a>
-        <span class="header-caption">Твій маленький кіноклуб</span>
+        <span class="header-caption">Підбір фільмів</span>
         <a class="nav-link" href="#history">Історія підборів @include('partials.icon', ['name' => 'external'])</a>
     </header>
 
     <main>
         <section class="hero" aria-labelledby="page-title">
             <div>
-                <p class="eyebrow"><span></span> Вечір для хорошого кіно</p>
-                <h1 id="page-title">Менше пошуків.<br><em>Більше кіно.</em></h1>
-                <p class="hero-text">Замість нескінченного «що подивитися?» — кілька простих<br class="desktop-break"> запитань і фільм під твій сьогоднішній настрій.</p>
-            </div>
-            <div class="hero-ticket" aria-hidden="true">
-                <span>ADMIT ONE</span><div class="ticket-icon">@include('partials.icon', ['name' => 'film'])</div><strong>ТВІЙ ВЕЧІР</strong><small>Гарне кіно починається з настрою</small><div class="ticket-dash"></div><span>CINEPICK · NO. 008</span>
+                <h1 id="page-title">Фільм на вечір</h1>
+                <p class="hero-text">Обери настрій, жанр і час для перегляду.</p>
             </div>
         </section>
 
         <div class="workspace">
             <section class="form-card" aria-labelledby="form-title">
-                <div class="section-heading"><div><p class="eyebrow">01 / Налаштуй вечір</p><h2 id="form-title">Що сьогодні до душі?</h2></div></div>
+                <h2 class="section-heading" id="form-title">Підбір фільму</h2>
                 @if ($errors->any())
                     <div class="error-summary" role="alert">Перевір поля нижче — дещо потрібно виправити.</div>
                 @endif
@@ -73,17 +69,13 @@
                     </div>
 
                     <button class="submit-button" type="submit"><span class="button-icon">@include('partials.icon', ['name' => 'search'])</span> Знайти мій фільм <span class="button-arrow">@include('partials.icon', ['name' => 'arrow-right'])</span></button>
-                    <p class="form-note">Маленький вибір для великого кіновечора.</p>
                 </form>
             </section>
 
             <section class="result-card" id="result" aria-labelledby="result-title" aria-live="polite">
-                <div class="result-heading"><p class="eyebrow">02 / Твій вибір на вечір</p><span class="status-dot"></span></div>
                 @if ($result && $result['movie'])
                     @php($movie = $result['movie'])
-                    <div class="movie-art art-{{ $movie['color'] }}" aria-hidden="true"><span class="art-circle"></span><span class="art-orbit"></span><span class="art-label">A GOOD NIGHT STARTS HERE</span><strong>{{ $movie['original_title'] }}</strong><span class="art-year">{{ $movie['year'] }}</span></div>
                     <div class="result-body">
-                        <p class="match-label">Знайшли дещо для тебе</p>
                         <h2 id="result-title">{{ $movie['title'] }}</h2>
                         <p class="movie-meta">{{ $movie['original_title'] }} <span>·</span> {{ $movie['year'] }} <span>·</span> {{ $movie['minutes'] }} хв</p>
                         <div class="tags">@foreach ($movie['genres'] as $genre)<span>{{ $genres[$genre] }}</span>@endforeach</div>
@@ -92,15 +84,15 @@
                         <a class="source-link" href="{{ $movie['source'] }}" target="_blank" rel="noopener noreferrer">Про фільм на сайті студії @include('partials.icon', ['name' => 'external'])</a>
                     </div>
                 @elseif ($result)
-                    <div class="empty-result no-match"><div class="empty-icon">@include('partials.icon', ['name' => 'search'])</div><p class="eyebrow">Трохи більше простору для вибору</p><h2 id="result-title">Цього разу без збігів</h2><p>У нашому невеликому каталозі немає фільму з такими умовами. Спробуй інший жанр або додай часу.</p><span class="empty-caption">Спробу збережено в історії</span></div>
+                    <div class="empty-result no-match"><h2 id="result-title">Цього разу без збігів</h2><p>Спробуй інший жанр або додай часу.</p><span class="empty-caption">Спробу збережено в історії</span></div>
                 @else
-                    <div class="empty-result"><div class="reel" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div><p class="eyebrow">Тут починається твій кіновечір</p><h2 id="result-title">Кіно знайдеться.<br>Обери настрій.</h2><p>Заповни форму поруч — і тут з’явиться твій фільм з коротким описом.</p><span class="empty-caption">{{ $catalogCount }} історій · без спойлерів</span></div>
+                    <div class="empty-result"><h2 id="result-title">Що подивитися?</h2><p>Заповни форму, щоб отримати фільм із коротким описом.</p><span class="empty-caption">У каталозі {{ $catalogCount }} фільмів</span></div>
                 @endif
             </section>
         </div>
 
         <section class="history" id="history" aria-labelledby="history-title">
-            <div class="history-heading"><div><p class="eyebrow">03 / Твій кіножурнал</p><h2 id="history-title">Останні підбори<span class="history-count">{{ $history->count() }}/10</span></h2></div><p>Найсвіжіші — зверху</p></div>
+            <div class="history-heading"><h2 id="history-title">Останні підбори<span class="history-count">{{ $history->count() }}/10</span></h2><p>Найсвіжіші — зверху</p></div>
             @if ($history->isEmpty())
                 <div class="history-empty"><span>@include('partials.icon', ['name' => 'film'])</span><div><strong>Перший вечір ще попереду</strong><p>Тут з’являться твої останні 10 підборів. Почни з форми вище.</p></div></div>
             @else
@@ -121,7 +113,7 @@
             @endif
         </section>
     </main>
-    <footer><a class="brand footer-brand" href="{{ route('recommendations') }}">Cine<span>Pick</span></a><p>Для вечорів, які хочеться запам’ятати.</p><a href="https://github.com/layyyzi/laravel-cinepick" target="_blank" rel="noopener noreferrer">Про проєкт @include('partials.icon', ['name' => 'external'])</a></footer>
+    <footer><a class="brand footer-brand" href="{{ route('recommendations') }}">Cine<span>Pick</span></a><a href="https://github.com/layyyzi/laravel-cinepick" target="_blank" rel="noopener noreferrer">Код на GitHub @include('partials.icon', ['name' => 'external'])</a></footer>
 </div>
 </body>
 </html>
